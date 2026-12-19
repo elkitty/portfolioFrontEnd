@@ -12,11 +12,11 @@
         <li class="flex-column flex-md-row media mb-4" *ngFor="let education of educationList">
           <div class="bd-edit">
           </div>
-          <img class="align-self-center mr-4" [src]="education.urlImageEd" alt="Generic placeholder image">
+          <img class="align-self-center mr-4" [src]="education.urlImage" alt="Generic placeholder image">
           <div class="media-body">
-            <h5 class="mt-0 mb-1">{{education.schoolEd}}</h5>
-            <p class="mb-1">{{education.titleEd}}</p>
-            <h6 class=""><time>{{education.startEd}}</time> - <time>{{education.endEd}}</time></h6>
+            <h5 class="mt-0 mb-1">{{education.school}}</h5>
+            <p class="mb-1">{{education.title}}</p>
+            <h6 class=""><time>{{education.start}}</time> - <time>{{education.end}}</time></h6>
           </div>
           <button type="button" class="btn btn-primary btn-sm mr-2" ><i class="fa fa-pen"></i></button>
           <button type="button" class="btn btn-secondary btn-sm" ><i class="fa fa-trash"></i></button>
@@ -44,19 +44,19 @@
             <div class="form-group">
               {{addForm.value | json}}
               <label for="schoolEdu">Establecimiento Edcuativo</label>
-              <input class="form-control" id="schoolEdu" placeholder="Universidad de Buenos Aires" name="schoolEdu" ngModel>
+              <input class="form-control" id="schoolEdu" placeholder="Universidad de Buenos Aires" name="school" ngModel>
 
               <label for="titleEdu">Título obtenido</label>
-              <input type="text" class="form-control" id="startEdu" class="form-control" id="tituloEdu" placeholder="Título Obtenido" name="tituloEdu" ngModel>
+              <input type="text" class="form-control" id="startEdu" class="form-control" id="tituloEdu" placeholder="Título Obtenido" name="title" ngModel>
 
               <label for="startEdu">Año de inicio</label>
-              <input type="text" class="form-control" id="startEdu" placeholder="Año de inicio"  name="startEdu" ngModel>
+              <input type="text" class="form-control" id="startEdu" placeholder="Año de inicio"  name="start" ngModel>
 
               <label for="endEdu">Año de finalización</label>
-              <input type="text" class="form-control" id="endEdu" class="form-control" id="endEdu" placeholder="Año de finalización" name="endEdu" ngModel>
+              <input type="text" class="form-control" id="endEdu" class="form-control" id="endEdu" placeholder="Año de finalización" name="end" ngModel>
 
               <label for="urlImageEdu">URL foto institución</label>
-              <input type="text" class="form-control" id="urlImageEdu" placeholder="http://..." name="urlImageEdu" ngModel>
+              <input type="text" class="form-control" id="urlImageEdu" placeholder="http://..." name="urlImage" ngModel>
             </div>
           </form>
           <div class="modal-footer">

@@ -1,18 +1,18 @@
+// Los nombres de los campos son los mismos que en el back (Education.java).
 export class Education {
-  id: number;
-  schoolEd: string;
-  urlImageEd: string;
-  titleEd: string;
-  startEd: number;
-  endEd: number;
+  id?: number;
+  school: string;
+  urlImage: string;
+  title: string;
+  start: number;
+  end: number;
 
-  constructor(id: number, schoolEd: string, urlImageEd: string, titleEd: string, startEd: number, endEd: number) {
+  constructor(school: string, urlImage: string, title: string, start: number, end: number, id?: number) {
     this.id = id;
-    this.schoolEd = schoolEd;
-    this.urlImageEd = urlImageEd;
-    this.titleEd = titleEd;
-    this.startEd = startEd;
-    this.endEd = endEd;
-
+    this.school = school;
+    this.urlImage = urlImage;
+    this.title = title;
+    this.start = start;
+    this.end = end;
   }
 }

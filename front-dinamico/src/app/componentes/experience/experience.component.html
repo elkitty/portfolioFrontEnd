@@ -8,11 +8,11 @@
     <div class="flex-row">
       <ul class="list-unstyled">
           <li class="flex-column flex-md-row media" *ngFor="let experience of experienceList">
-          <img class="align-self-center mr-4" [src]="experience.urlImageEx" alt="Generic placeholder image">
+          <img class="align-self-center mr-4" [src]="experience.urlImage" alt="Generic placeholder image">
           <div class="media-body">
-            <h5 class="mt-0 mb-1">{{experience.positionEx}}</h5>
-            <p class="mb-1">{{experience.modeEx}}</p>
-            <h6 class=""><time>{{experience.startEx}}</time> - <time>{{experience.endEx}}</time></h6>
+            <h5 class="mt-0 mb-1">{{experience.position}}</h5>
+            <p class="mb-1">{{experience.mode}}</p>
+            <h6 class=""><time>{{experience.start}}</time> - <time>{{experience.end}}</time></h6>
           </div>
           <button type="button" class="btn btn-primary btn-sm mr-2"><i class="fa fa-pen"></i></button>
           <button type="button" class="btn btn-secondary btn-sm"><i class="fa fa-trash"></i></button>
