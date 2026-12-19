@@ -9,11 +9,11 @@ import { ExperienceService } from 'src/app/servicios/experience.service';
   styleUrls: ['./add-experience.component.css']
 })
 export class AddExperienceComponent implements OnInit {
-  urlImageEx: string = '';
-  positionEx: string = '';
-  modeEx: string = '';
-  startEx: string = '';
-  endEx: string = '';
+  urlImage: string = '';
+  position: string = '';
+  mode: string = '';
+  start?: number;
+  end?: number;
 
 
   constructor(private exS: ExperienceService, private router: Router) { }
@@ -22,7 +22,7 @@ export class AddExperienceComponent implements OnInit {
   }
 
   onCreate(): void{
-    let experience = new Experience(this.urlImageEx, this.positionEx, this.modeEx, this.startEx, this.endEx);
+    let experience = new Experience(this.urlImage, this.position, this.mode, Number(this.start), Number(this.end));
     this.exS.addExperience(experience).subscribe(data =>
       {
         alert("La experiencia fue creada");

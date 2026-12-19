@@ -73,7 +73,7 @@ export class EducationComponent implements OnInit {
   onEditEducation(education: Education) {
     this.editEducation = education;
 
-    this.educationService.updatetEducation(education).subscribe({
+    this.educationService.updateEducation(education.id!, education).subscribe({
       next: (response: Education) => {
         console.log(response);
         document.getElementById('cerrarAddEducationForm')?.click();
@@ -86,7 +86,7 @@ export class EducationComponent implements OnInit {
   }
 
   onDeleteEducation(idEdu: number): void {
-    this.educationService.deletetEducation(idEdu).subscribe({
+    this.educationService.deleteEducation(idEdu).subscribe({
       next: (response: void) => {
         console.log(response);
         this.getEducation();

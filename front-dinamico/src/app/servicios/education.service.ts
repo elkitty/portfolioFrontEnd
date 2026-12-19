@@ -20,11 +20,12 @@ export class EducationService {
     return this.http.post<Education>(`${this.apiServerUrl}/education/add`, education);
   }
 
-  public updatetEducation(education : Education):Observable<Education> {
-    return this.http.put<Education>(`${this.apiServerUrl}/education/update`, education);
+  // PUT /education/update/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
+  public updateEducation(id : number, education : Education):Observable<Education> {
+    return this.http.put<Education>(`${this.apiServerUrl}/education/update/${id}`, education);
   }
 
-  public deletetEducation(id : number):Observable<void> {
+  public deleteEducation(id : number):Observable<void> {
     return this.http.delete<void>(`${this.apiServerUrl}/education/delete/${id}`);
   }
 }

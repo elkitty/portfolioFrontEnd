@@ -17,15 +17,17 @@ export class ExperienceService {
     return this.http.get<Experience[]>(`${this.apiServerUrl}/experience/all`);
   }
 
+  // POST /experience/add con el dato del formulario (experience, en minúscula).
   public addExperience(experience : Experience):Observable<Experience> {
-    return this.http.put<Experience>(`${this.apiServerUrl}/experience/update`, Experience);
+    return this.http.post<Experience>(`${this.apiServerUrl}/experience/add`, experience);
   }
 
-  // public updatetExperience(experience : Experience):Observable<Experience> {
-  //   return this.http.post<Experience>(`${this.apiServerUrl}/experience/update`, Experience);
-  // }
+  // PUT /experience/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
+  public updateExperience(id : number, experience : Experience):Observable<Experience> {
+    return this.http.put<Experience>(`${this.apiServerUrl}/experience/${id}`, experience);
+  }
 
-  public deletetExperience(id : number):Observable<void> {
-    return this.http.delete<void>(`${this.apiServerUrl}/experience/delete/${id}`);
+  public deleteExperience(id : number):Observable<void> {
+    return this.http.delete<void>(`${this.apiServerUrl}/experience/${id}`);
   }
 }
