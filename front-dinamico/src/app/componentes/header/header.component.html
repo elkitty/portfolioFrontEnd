@@ -5,107 +5,27 @@
       <div class="cardheader"></div>
       <div class="container">
         <div class="row">
-          <!-- <div class="bd-edit"><button type="button" class="btn-edit btn-edit-profile" title="" data-original-title="editar"><i class="fa fa-pen"></i></button></div> -->
           <div class="avatar">
-            <img [src]="persona.urlImage">
+            <img [src]="persona.urlImage" [alt]="persona.fullName">
           </div>
         </div>
-        <div class="row info">
-          <div class="col-lg-4 h-100">
-            <div class="bd-edit">
-              <button *ngIf="usuarioAutenticado$ | async" type="button" class="btn-edit" title="" data-toggle="modal" data-target="#edit-persona_info" (click)="mostrarPlaceholderEditPersonaInfo()"><i class="fa fa-pen"></i></button>
+        <!-- Datos personales: mismo componente de edición que el resto, sin tacho -->
+        <app-item-editable class="d-block info-editable" [item]="persona" [campos]="campos"
+            [puedeEditar]="usuarioAutenticado$ | async" [puedeBorrar]="false"
+            (guardar)="guardar($event)">
+          <div class="row">
+            <div class="col-lg-4">
+              <h1>{{ persona.fullName }}</h1>
+              <h3><b>{{ persona.position }}</b></h3>
+              <p>{{ persona.location }}</p>
             </div>
-            <div class="bg-light ">
-              <h1>{{persona.fullName}}</h1>
-              <h3><b>{{persona.position}}</b></h3>
-              <p>{{persona.location}}</p>
-            </div>
-          </div>
-          <!-- acerca de mi -->
-          <div class="col-lg-8">
-            <!-- <div class="bd-edit"><button type="button" class="btn-edit" title="" data-toggle="modal" data-target="#edit-persona_about"><i class="fa fa-pen"></i></button></div>
-            <div class="bd-edit"><button type="button" class="btn-delete" title="" data-original-title="delete"><i class="fa fa-trash"></i></button></div> -->
-            <div class="h-100 bg-light">
-              <h3>Acerca de mi</h3>
-              <p>{{persona.about}}</p>
+            <div class="col-lg-8">
+              <h3>Acerca de mí</h3>
+              <p>{{ persona.about }}</p>
             </div>
           </div>
-        </div>
+        </app-item-editable>
       </div>
     </div>
   </div>
 </header>
-
-<!-- modal edit persona: info -->
-<div class="modal fade" id="edit-persona_info" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Editar datos personales</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <form [formGroup]="form" (input)="errorResumen = ''">
-          <div class="form-group">
-            <label for="fullName">Nombre</label>
-            <input type="text" class="form-control" id="fullName" formControlName="fullName" [class.is-invalid]="invalido('fullName')">
-            <small class="text-danger" *ngIf="invalido('fullName')">{{ mensajeError('fullName') }}</small>
-          </div>
-          <div class="form-group">
-            <label for="position">Posición</label>
-            <input type="text" class="form-control" id="position" formControlName="position" [class.is-invalid]="invalido('position')">
-            <small class="text-danger" *ngIf="invalido('position')">{{ mensajeError('position') }}</small>
-          </div>
-          <div class="form-group">
-            <label for="location">Residencia</label>
-            <input type="text" class="form-control" id="location" formControlName="location" [class.is-invalid]="invalido('location')">
-            <small class="text-danger" *ngIf="invalido('location')">{{ mensajeError('location') }}</small>
-          </div>
-          <div class="form-group">
-            <label for="urlImage">URL foto de perfil</label>
-            <input type="text" class="form-control" id="urlImage" formControlName="urlImage" [class.is-invalid]="invalido('urlImage')" placeholder="https://...">
-            <small class="text-danger" *ngIf="invalido('urlImage')">{{ mensajeError('urlImage') }}</small>
-          </div>
-          <div class="form-group">
-            <label for="about">Editar Acerca de mí</label>
-            <textarea class="form-control" id="about" rows="3" formControlName="about" [class.is-invalid]="invalido('about')"></textarea>
-            <small class="text-danger" *ngIf="invalido('about')">{{ mensajeError('about') }}</small>
-          </div>
-        </form>
-        <div class="alert alert-danger mb-0" *ngIf="errorResumen">{{ errorResumen }}</div>
-        <div class="modal-footer">
-          <button type="button" id="cerrarEditPersona_Info" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-          <button type="button" class="btn btn-primary" (click)="guardarEditPersona()">Guardar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- modal edit persona: acerca de mi -->
-<!-- <div class="modal fade" id="edit-persona_about" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Editar acerca de mi</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <form [formGroup]="form">
-          <div class="form-group">
-            <label for="urlImage">Editar Acerca de mi</label>
-            <input type="text" class="form-control" id="about" formControlName="about">
-          </div>
-        </form>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-          <button type="button" class="btn btn-primary" (click)="guardarEditPersona_Info()">Guardar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div> -->

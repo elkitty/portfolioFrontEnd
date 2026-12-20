@@ -3,7 +3,7 @@
   <div class="flex-grow-1"><ng-content></ng-content></div>
   <div *ngIf="puedeEditar" class="ml-2 text-nowrap">
     <button type="button" class="btn btn-primary btn-sm mr-2" title="Editar" (click)="empezar()"><i class="fa fa-pen"></i></button>
-    <button type="button" class="btn btn-secondary btn-sm" title="Borrar" (click)="pedirBorrar()"><i class="fa fa-trash"></i></button>
+    <button *ngIf="puedeBorrar" type="button" class="btn btn-secondary btn-sm" title="Borrar" (click)="pedirBorrar()"><i class="fa fa-trash"></i></button>
   </div>
 </div>
 
@@ -13,12 +13,15 @@
     <div class="form-group" [ngClass]="c.ancho || 'col-md'" *ngFor="let c of campos">
       <label [for]="uid + c.clave">{{ c.etiqueta }}</label>
       <textarea *ngIf="c.tipo === 'textarea'" class="form-control" rows="3" [id]="uid + c.clave" [name]="c.clave"
-                [(ngModel)]="borrador[c.clave]" [placeholder]="c.placeholder || ''"></textarea>
+                [(ngModel)]="borrador[c.clave]" [placeholder]="c.placeholder || ''"
+                [class.is-invalid]="mostrarError(c)" (ngModelChange)="tocados[c.clave] = true"></textarea>
       <input *ngIf="c.tipo !== 'textarea'" class="form-control" [type]="c.tipo || 'text'" [id]="uid + c.clave" [name]="c.clave"
              [(ngModel)]="borrador[c.clave]" [placeholder]="c.placeholder || ''"
-             [attr.min]="c.min ?? null" [attr.max]="c.max ?? null">
+             [attr.min]="c.min ?? null" [attr.max]="c.max ?? null"
+             [class.is-invalid]="mostrarError(c)" (ngModelChange)="tocados[c.clave] = true">
+      <small class="text-danger" *ngIf="mostrarError(c)">{{ error(c) }}</small>
     </div>
   </div>
-  <button type="submit" class="btn btn-primary btn-sm mr-2" [disabled]="!esValido()">Guardar</button>
+  <button type="submit" class="btn btn-primary btn-sm mr-2">Guardar</button>
   <button type="button" class="btn btn-secondary btn-sm" (click)="cancelar()">Cancelar</button>
 </form>
