@@ -13,10 +13,10 @@
 .pie {
   padding: 2rem 1rem;
   text-align: center;
-  color: var(--light);
-  border-top: 1px solid var(--grey);
+  color: var(--ip-light);
+  border-top: 1px solid var(--ip-grey);
 }
 
 .pie a {
-  color: var(--blue);
+  color: var(--ip-blue);
 }

@@ -1,20 +1,25 @@
-/* Estilos globales: diseño iPortfolio (BootstrapMade), como el front de Burgos. */
+/* Estilos globales: diseño iPortfolio (BootstrapMade), como el front de Burgos.
+   Los íconos se importan acá, y las reglas que pisan a Bootstrap llevan
+   "html" o ".btn" adelante: así ganan aunque bootstrap.css se cargue después.
+   Las variables llevan "--ip-" porque Bootstrap ya usa --blue, --dark, etc. */
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
 :root {
-  --dark: #040b14;
-  --light: #a8a9b4;
-  --grey: #2c2f3f;
-  --blue: #149ddd;
-  --darkblue: #0288c7;
-  --white: #fff;
+  --ip-dark: #040b14;
+  --ip-light: #a8a9b4;
+  --ip-grey: #2c2f3f;
+  --ip-blue: #149ddd;
+  --ip-darkblue: #0288c7;
+  --ip-white: #fff;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  background-color: var(--dark);
-  color: var(--white);
+html body {
+  background-color: var(--ip-dark);
+  color: var(--ip-white);
   font-family: "Open Sans", sans-serif;
 }
 
@@ -22,23 +27,23 @@ h1, h2, h3, h4, h5, h6 {
   font-family: "Raleway", sans-serif;
 }
 
-ul {
+html ul {
   list-style: none;
   padding: 0;
 }
 
-a, a:hover {
+html a, html a:hover {
   color: inherit;
   text-decoration: none;
 }
 
 /* Barra de scroll */
 ::-webkit-scrollbar { width: 12px; }
-::-webkit-scrollbar-track { background: var(--grey); }
-::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3rem; }
+::-webkit-scrollbar-track { background: var(--ip-grey); }
+::-webkit-scrollbar-thumb { background: var(--ip-blue); border-radius: 3rem; }
 
 .text-muted-claro {
-  color: var(--light) !important;
+  color: var(--ip-light) !important;
 }
 
 /* ===== Secciones ===== */
@@ -65,7 +70,7 @@ a, a:hover {
   width: 50px;
   height: 3px;
   margin-top: 1rem;
-  background-color: var(--blue);
+  background-color: var(--ip-blue);
 }
 
 /* ===== Trayectoria: línea de tiempo ===== */
@@ -78,7 +83,7 @@ a, a:hover {
   position: relative;
   padding: 0 0 1.5rem 1.25rem;
   margin-left: .5rem;
-  border-left: 2px solid var(--blue);
+  border-left: 2px solid var(--ip-blue);
 }
 
 .info-item h4 {
@@ -94,9 +99,9 @@ a, a:hover {
   left: -9px;
   width: 16px;
   height: 16px;
-  border: 2px solid var(--blue);
+  border: 2px solid var(--ip-blue);
   border-radius: 50%;
-  background-color: var(--dark);
+  background-color: var(--ip-dark);
 }
 
 .info-item h5 {
@@ -104,7 +109,7 @@ a, a:hover {
   font-size: .9rem;
   padding: .3rem .8rem;
   margin-bottom: .75rem;
-  background-color: var(--grey);
+  background-color: var(--ip-grey);
   border-radius: .25rem;
 }
 
@@ -118,13 +123,13 @@ a, a:hover {
   font-style: normal;
 }
 
-.progress {
+html .progress {
   height: 10px;
-  background-color: var(--grey);
+  background-color: var(--ip-grey);
 }
 
-.progress-bar {
-  background-color: var(--blue);
+html .progress-bar {
+  background-color: var(--ip-blue);
 }
 
 /* ===== Imágenes de tamaño fijo ===== */
@@ -134,7 +139,7 @@ a, a:hover {
   object-fit: contain;
   flex-shrink: 0;
   border-radius: .5rem;
-  background-color: var(--white);
+  background-color: var(--ip-white);
 }
 
 .img-skill {
@@ -145,55 +150,55 @@ a, a:hover {
 }
 
 /* ===== Botones y formularios en tonos oscuros ===== */
-.btn-primary {
-  background-color: var(--blue);
-  border-color: var(--blue);
+html .btn-primary {
+  background-color: var(--ip-blue);
+  border-color: var(--ip-blue);
 }
 
-.btn-primary:hover,
-.btn-primary:focus {
-  background-color: var(--darkblue);
-  border-color: var(--darkblue);
+html .btn-primary:hover,
+html .btn-primary:focus {
+  background-color: var(--ip-darkblue);
+  border-color: var(--ip-darkblue);
 }
 
-.btn-icono {
+.btn.btn-icono {
   width: 32px;
   height: 32px;
   padding: 0;
   border-radius: 50%;
-  color: var(--white);
-  background-color: var(--grey);
+  color: var(--ip-white);
+  background-color: var(--ip-grey);
 }
 
-.btn-icono:hover {
-  color: var(--white);
-  background-color: var(--blue);
+.btn.btn-icono:hover {
+  color: var(--ip-white);
+  background-color: var(--ip-blue);
 }
 
-.btn-icono-borrar:hover {
+.btn.btn-icono-borrar:hover {
   background-color: #dc3545;
 }
 
-.form-control,
-.form-control:focus {
-  background-color: var(--dark);
-  color: var(--white);
-  border-color: var(--grey);
+html .form-control,
+html .form-control:focus {
+  background-color: var(--ip-dark);
+  color: var(--ip-white);
+  border-color: var(--ip-grey);
 }
 
-.form-control:focus {
-  border-color: var(--blue);
+html .form-control:focus {
+  border-color: var(--ip-blue);
   box-shadow: 0 0 0 .2rem rgba(20, 157, 221, .25);
 }
 
-.form-control::placeholder {
+html .form-control::placeholder {
   color: #6c6e7e;
 }
 
 /* El formulario de edición se ve como una tarjeta con borde celeste */
 app-item-editable form {
   padding: 1rem;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--ip-blue);
   border-radius: .5rem;
-  background-color: var(--dark);
+  background-color: var(--ip-dark);
 }

@@ -10,7 +10,7 @@
   width: 100%;
   max-width: 420px;
   padding: 2rem;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--ip-blue);
   border-radius: .75rem;
   background-color: #08111d;
 }
@@ -25,9 +25,9 @@
   width: 50px;
   height: 3px;
   margin-top: 1rem;
-  background-color: var(--blue);
+  background-color: var(--ip-blue);
 }
 
 .volver {
-  color: var(--light);
+  color: var(--ip-light);
 }

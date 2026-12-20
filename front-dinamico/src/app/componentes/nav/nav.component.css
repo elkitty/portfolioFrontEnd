@@ -10,9 +10,9 @@
   flex-direction: column;
   align-items: center;
   overflow-y: auto;
-  background-color: var(--dark);
-  border-right: 1px solid var(--grey);
-  color: var(--white);
+  background-color: var(--ip-dark);
+  border-right: 1px solid var(--ip-grey);
+  color: var(--ip-white);
   transform: translateX(0);
   transition: transform .5s ease-in-out;
 }
@@ -29,7 +29,7 @@
   width: 140px;
   height: 140px;
   object-fit: cover;
-  border: 8px solid var(--grey);
+  border: 8px solid var(--ip-grey);
   border-radius: 50%;
 }
 
@@ -59,12 +59,12 @@
   height: 36px;
   margin: 0 .25rem;
   border-radius: 50%;
-  background-color: var(--grey);
+  background-color: var(--ip-grey);
   transition: background-color .3s;
 }
 
 .social a:hover {
-  background-color: var(--blue);
+  background-color: var(--ip-blue);
 }
 
 .menu {
@@ -76,7 +76,7 @@
   display: flex;
   align-items: center;
   padding: .75rem 1rem;
-  color: var(--light);
+  color: var(--ip-light);
   cursor: pointer;
   transition: color .3s;
 }
@@ -89,13 +89,13 @@
 
 .menu a:hover,
 .menu a:focus {
-  color: var(--white);
+  color: var(--ip-white);
   outline: 0;
 }
 
 .menu a:hover i,
 .menu a:focus i {
-  color: var(--blue);
+  color: var(--ip-blue);
 }
 
 .ap-logo {
@@ -116,8 +116,8 @@
   justify-content: center;
   border: 0;
   border-radius: 50%;
-  color: var(--white);
-  background-color: var(--blue);
+  color: var(--ip-white);
+  background-color: var(--ip-blue);
 }
 
 @media (min-width: 1200px) {

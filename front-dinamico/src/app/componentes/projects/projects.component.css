@@ -12,10 +12,10 @@
 .tarjeta {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--grey);
+  border: 1px solid var(--ip-grey);
   border-radius: .5rem;
   overflow: hidden;
-  background-color: var(--dark);
+  background-color: var(--ip-dark);
   transition: transform .2s ease;
 }
 
@@ -26,7 +26,7 @@
 .tarjeta-img {
   position: relative;
   height: 220px;
-  background: linear-gradient(135deg, var(--grey), var(--dark));
+  background: linear-gradient(135deg, var(--ip-grey), var(--ip-dark));
 }
 
 .tarjeta-img img {
