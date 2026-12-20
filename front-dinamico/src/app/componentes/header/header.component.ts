@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Persona } from 'src/app/modelos/persona';
 import { PersonaService } from 'src/app/servicios/persona.service';
+import { AuthService } from 'src/app/servicios/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -11,9 +12,10 @@ import { PersonaService } from 'src/app/servicios/persona.service';
 export class HeaderComponent implements OnInit {
   persona: any;
   form!: FormGroup;
-  usuarioAutenticado: boolean = true; //debe estar en false cuando se inicializa
+  // Los botones de editar se ven solo con sesión iniciada.
+  usuarioAutenticado$ = this.auth.isLoggedIn$;
 
-  constructor(private pServ: PersonaService, private fBuilder: FormBuilder)
+  constructor(private pServ: PersonaService, private fBuilder: FormBuilder, private auth: AuthService)
 {
     this.form = this.fBuilder.group({
       fullName: ['', [Validators.required, Validators.minLength(5)]],

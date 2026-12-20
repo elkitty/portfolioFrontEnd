@@ -3,7 +3,7 @@
   <div class="container">
     <div class="mb-4">
       <h1 class="d-inline">Educación</h1>
-      <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addEducationModal">
+      <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-primary" data-toggle="modal" data-target="#addEducationModal">
         <a class="">Agregar Educación<span class="sr-only">(current)</span></a>
       </button>
     </div>
@@ -18,8 +18,8 @@
             <p class="mb-1">{{education.title}}</p>
             <h6 class=""><time>{{education.start}}</time> - <time>{{education.end}}</time></h6>
           </div>
-          <button type="button" class="btn btn-primary btn-sm mr-2" ><i class="fa fa-pen"></i></button>
-          <button type="button" class="btn btn-secondary btn-sm" ><i class="fa fa-trash"></i></button>
+          <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-primary btn-sm mr-2" ><i class="fa fa-pen"></i></button>
+          <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-secondary btn-sm" ><i class="fa fa-trash"></i></button>
         </li>
       </ul>
     </div>

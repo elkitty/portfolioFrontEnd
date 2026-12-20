@@ -13,7 +13,7 @@
         <div class="row info">
           <div class="col-lg-4 h-100">
             <div class="bd-edit">
-              <button *ngIf="usuarioAutenticado" type="button" class="btn-edit" title="" data-toggle="modal" data-target="#edit-persona_info" (click)="mostrarPlaceholderEditPersonaInfo()"><i class="fa fa-pen"></i></button>
+              <button *ngIf="usuarioAutenticado$ | async" type="button" class="btn-edit" title="" data-toggle="modal" data-target="#edit-persona_info" (click)="mostrarPlaceholderEditPersonaInfo()"><i class="fa fa-pen"></i></button>
             </div>
             <div class="bg-light ">
               <h1>{{persona.fullName}}</h1>

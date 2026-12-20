@@ -3,7 +3,7 @@
   <div class="container">
     <div class="mb-4">
       <h1 class="d-inline mr-3">Skills</h1>
-      <button type="button" class="btn btn-primary btn-sm" *ngIf="!adding" (click)="startAdd()">
+      <button type="button" class="btn btn-primary btn-sm" *ngIf="(isLoggedIn$ | async) && !adding" (click)="startAdd()">
         <i class="fa fa-plus"></i> Agregar skill
       </button>
     </div>
@@ -23,12 +23,14 @@
         <div class="d-flex align-items-center mb-1">
           <img *ngIf="skill.foto" [src]="skill.foto" [alt]="skill.nombre" class="mr-2" style="height: 32px">
           <h3 class="mb-0 mr-auto">{{ skill.nombre }}</h3>
+          <ng-container *ngIf="isLoggedIn$ | async">
           <button type="button" class="btn btn-primary btn-sm mr-2" (click)="startEdit(skill)" title="Editar">
             <i class="fa fa-pen"></i>
           </button>
           <button type="button" class="btn btn-secondary btn-sm" (click)="onDelete(skill)" title="Borrar">
             <i class="fa fa-trash"></i>
           </button>
+          </ng-container>
         </div>
         <div class="progress">
           <div class="progress-bar" role="progressbar" [style.width]="width(skill)"

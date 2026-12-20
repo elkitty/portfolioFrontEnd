@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from 'src/app/servicios/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { Skills } from 'src/app/modelos/skills';
 import { SkillsService } from 'src/app/servicios/skills.service';
@@ -9,6 +10,8 @@ import { SkillsService } from 'src/app/servicios/skills.service';
   styleUrls: ['./skills.component.css']
 })
 export class SkillsComponent implements OnInit {
+  // Los botones de editar se ven solo con sesión iniciada.
+  public isLoggedIn$ = this.auth.isLoggedIn$;
   public skillsList: Skills[] = [];
 
   // Editar en el lugar: se edita una copia (borrador), no el original.
@@ -19,7 +22,7 @@ export class SkillsComponent implements OnInit {
   public adding = false;
   public newSkill: Skills = this.emptySkill();
 
-  constructor(private skillsService: SkillsService) { }
+  constructor(private skillsService: SkillsService, private auth: AuthService) { }
 
   ngOnInit(): void {
     this.getSkills();

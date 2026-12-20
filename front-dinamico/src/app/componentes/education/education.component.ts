@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from 'src/app/servicios/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { Education } from 'src/app/modelos/education';
@@ -11,13 +12,15 @@ import { EducationService } from 'src/app/servicios/education.service';
 })
 
 export class EducationComponent implements OnInit {
+  // Los botones de editar se ven solo con sesión iniciada.
+  public isLoggedIn$ = this.auth.isLoggedIn$;
   public educationList: Education[] = [];
   public addEducation: Education | undefined;
   public editEducation: Education | undefined;
   public deleteEducation: Education | undefined;
 
 
-  constructor(private educationService: EducationService) {}
+  constructor(private educationService: EducationService, private auth: AuthService) {}
 
   ngOnInit(): void {
     this.getEducation();

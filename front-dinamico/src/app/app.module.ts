@@ -7,7 +7,8 @@ import { HeaderComponent } from './componentes/header/header.component';
 import { ExperienceComponent } from './componentes/experience/experience.component';
 import { SkillsComponent } from './componentes/skills/skills.component';
 import { ProjectsComponent } from './componentes/projects/projects.component';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { AuthInterceptor } from './helpers/auth.interceptor';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EducationComponent } from './componentes/education/education.component';
 import { AddExperienceComponent } from './componentes/experience/add-experience.component';
@@ -37,7 +38,9 @@ import { PruebaComponent } from './componentes/prueba/prueba.component';
     FormsModule,
     AppRoutingModule,
   ],
-  providers: [],
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

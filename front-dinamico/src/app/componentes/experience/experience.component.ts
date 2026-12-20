@@ -1,3 +1,4 @@
+import { AuthService } from 'src/app/servicios/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { Experience } from 'src/app/modelos/experience';
 import { ExperienceService } from 'src/app/servicios/experience.service';
@@ -9,10 +10,12 @@ import { ExperienceService } from 'src/app/servicios/experience.service';
 })
 
 export class ExperienceComponent implements OnInit {
+  // Los botones de editar se ven solo con sesión iniciada.
+  public isLoggedIn$ = this.auth.isLoggedIn$;
 
   experienceList: Experience[] = [];
 
-  constructor(private exS: ExperienceService) {}
+  constructor(private exS: ExperienceService, private auth: AuthService) {}
 
   ngOnInit(): void {
     this.loadExperience();

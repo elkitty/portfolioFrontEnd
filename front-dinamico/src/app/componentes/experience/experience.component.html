@@ -2,7 +2,7 @@
 <section class="p-5" id="experience">
   <div class="container">
     <h1 class="mb-4">Experiencia</h1>
-    <button type="button"  class="btn btn-primary btn-sm" routerLink="/agregarexperiencia">Nueva Experiencia</button>
+    <button *ngIf="isLoggedIn$ | async" type="button"  class="btn btn-primary btn-sm" routerLink="/agregarexperiencia">Nueva Experiencia</button>
 
 
     <div class="flex-row">
@@ -14,8 +14,8 @@
             <p class="mb-1">{{experience.mode}}</p>
             <h6 class=""><time>{{experience.start}}</time> - <time>{{experience.end}}</time></h6>
           </div>
-          <button type="button" class="btn btn-primary btn-sm mr-2"><i class="fa fa-pen"></i></button>
-          <button type="button" class="btn btn-secondary btn-sm"><i class="fa fa-trash"></i></button>
+          <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-primary btn-sm mr-2"><i class="fa fa-pen"></i></button>
+          <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-secondary btn-sm"><i class="fa fa-trash"></i></button>
         </li>
       </ul>
     </div>

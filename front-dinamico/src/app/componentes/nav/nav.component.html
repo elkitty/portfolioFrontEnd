@@ -15,7 +15,8 @@
               </li>
           </ul>
           <!-- <button type="button" (click)="login()" class="btn btn-primary d-lg-inline-block mb-3 mb-md-0 ml-md-3">login</button> -->
-          <button type="button"  class="btn btn-primary btn-sm" routerLink="/login">Small button</button>
+          <button *ngIf="!(isLoggedIn$ | async)" type="button" class="btn btn-primary btn-sm" routerLink="/login">Iniciar sesión</button>
+          <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-outline-light btn-sm" (click)="logout()">Cerrar sesión</button>
           <!-- <a href="/login" class="btn btn-primary d-lg-inline-block mb-3 mb-md-0 ml-md-3" role="button" aria-pressed="true">Login</a> -->
       </div>
   </div>
