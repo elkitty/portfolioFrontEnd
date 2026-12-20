@@ -1,14 +1,70 @@
 <!-- skills -->
 <section class="p-5 bg-light" id="skills">
   <div class="container">
-      <h1 class="mb-4">Skills</h1>
-      <h3>Diseño digital</h3>
-      <div class="progress mb-4">
-          <div class="progress-bar w-75" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-      </div>
-      <h3>Diseño digital</h3>
-      <div class="progress">
-          <div class="progress-bar w-75" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-      </div>
+    <div class="mb-4">
+      <h1 class="d-inline mr-3">Skills</h1>
+      <button type="button" class="btn btn-primary btn-sm" *ngIf="!adding" (click)="startAdd()">
+        <i class="fa fa-plus"></i> Agregar skill
+      </button>
+    </div>
+
+    <!-- Crear -->
+    <form *ngIf="adding" (ngSubmit)="saveNew()" class="mb-4">
+      <ng-container *ngTemplateOutlet="campos; context: { $implicit: newSkill, prefix: 'new' }"></ng-container>
+      <button type="submit" class="btn btn-primary btn-sm mr-2" [disabled]="!isValid(newSkill)">Guardar</button>
+      <button type="button" class="btn btn-secondary btn-sm" (click)="cancelAdd()">Cancelar</button>
+    </form>
+
+    <p *ngIf="skillsList.length === 0 && !adding" class="text-muted">Todavía no hay skills cargadas.</p>
+
+    <div *ngFor="let skill of skillsList" class="mb-4">
+      <!-- Ver -->
+      <ng-container *ngIf="editingId !== skill.id">
+        <div class="d-flex align-items-center mb-1">
+          <img *ngIf="skill.foto" [src]="skill.foto" [alt]="skill.nombre" class="mr-2" style="height: 32px">
+          <h3 class="mb-0 mr-auto">{{ skill.nombre }}</h3>
+          <button type="button" class="btn btn-primary btn-sm mr-2" (click)="startEdit(skill)" title="Editar">
+            <i class="fa fa-pen"></i>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" (click)="onDelete(skill)" title="Borrar">
+            <i class="fa fa-trash"></i>
+          </button>
+        </div>
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" [style.width]="width(skill)"
+               [attr.aria-valuenow]="skill.porcentaje" aria-valuemin="0" aria-valuemax="100">
+            {{ skill.porcentaje }}%
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Editar en el lugar -->
+      <form *ngIf="editingId === skill.id" (ngSubmit)="saveEdit()">
+        <ng-container *ngTemplateOutlet="campos; context: { $implicit: draft, prefix: 'edit' }"></ng-container>
+        <button type="submit" class="btn btn-primary btn-sm mr-2" [disabled]="!isValid(draft)">Guardar</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEdit()">Cancelar</button>
+      </form>
+    </div>
   </div>
 </section>
+
+<!-- Campos del formulario, compartidos entre crear y editar -->
+<ng-template #campos let-skill let-prefix="prefix">
+  <div class="form-row">
+    <div class="form-group col-md-5">
+      <label [for]="prefix + 'Nombre'">Nombre</label>
+      <input class="form-control" [id]="prefix + 'Nombre'" name="nombre" [(ngModel)]="skill.nombre"
+             [ngModelOptions]="{ standalone: true }" required placeholder="Angular">
+    </div>
+    <div class="form-group col-md-5">
+      <label [for]="prefix + 'Foto'">URL del logo (opcional)</label>
+      <input class="form-control" [id]="prefix + 'Foto'" name="foto" [(ngModel)]="skill.foto"
+             [ngModelOptions]="{ standalone: true }" placeholder="https://...">
+    </div>
+    <div class="form-group col-md-2">
+      <label [for]="prefix + 'Porcentaje'">Nivel (%)</label>
+      <input type="number" min="0" max="100" class="form-control" [id]="prefix + 'Porcentaje'" name="porcentaje"
+             [(ngModel)]="skill.porcentaje" [ngModelOptions]="{ standalone: true }" required>
+    </div>
+  </div>
+</ng-template>

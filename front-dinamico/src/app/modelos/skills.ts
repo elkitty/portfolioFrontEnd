@@ -1,14 +1,14 @@
+// Los nombres de los campos son los mismos que en el back (Skill.java).
 export class Skills {
-  id: number;
-  nombreSk: string;
-  fotoSk: string;
+  id?: number;
+  nombre: string;
+  foto: string;
   porcentaje: number;
 
-
-  constructor(id: number, nombreSk: string, fotoSk: string, porcentajeSk: number) {
+  constructor(nombre: string, foto: string, porcentaje: number, id?: number) {
     this.id = id;
-    this.nombreSk = nombreSk;
-    this.fotoSk = fotoSk;
-    this.porcentaje = porcentajeSk;
+    this.nombre = nombre;
+    this.foto = foto;
+    this.porcentaje = porcentaje;
   }
 }
