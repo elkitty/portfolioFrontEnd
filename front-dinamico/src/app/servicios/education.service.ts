@@ -13,19 +13,19 @@ export class EducationService {
   constructor(private http:HttpClient) { }
 
   public getEducation():Observable<Education[]> {
-    return this.http.get<Education[]>(`${this.apiServerUrl}/education/all`);
+    return this.http.get<Education[]>(`${this.apiServerUrl}/education`);
   }
 
   public addEducation(education : Education):Observable<Education> {
-    return this.http.post<Education>(`${this.apiServerUrl}/education/add`, education);
+    return this.http.post<Education>(`${this.apiServerUrl}/education`, education);
   }
 
-  // PUT /education/update/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
+  // PUT /education/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
   public updateEducation(id : number, education : Education):Observable<Education> {
-    return this.http.put<Education>(`${this.apiServerUrl}/education/update/${id}`, education);
+    return this.http.put<Education>(`${this.apiServerUrl}/education/${id}`, education);
   }
 
   public deleteEducation(id : number):Observable<void> {
-    return this.http.delete<void>(`${this.apiServerUrl}/education/delete/${id}`);
+    return this.http.delete<void>(`${this.apiServerUrl}/education/${id}`);
   }
 }

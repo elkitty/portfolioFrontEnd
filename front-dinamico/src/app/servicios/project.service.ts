@@ -13,19 +13,19 @@ export class ProjectService {
   constructor(private http: HttpClient) { }
 
   public getProjects(): Observable<Project[]> {
-    return this.http.get<Project[]>(`${this.apiServerUrl}/projects/all`);
+    return this.http.get<Project[]>(`${this.apiServerUrl}/projects`);
   }
 
   public addProject(project: Project): Observable<Project> {
-    return this.http.post<Project>(`${this.apiServerUrl}/projects/add`, project);
+    return this.http.post<Project>(`${this.apiServerUrl}/projects`, project);
   }
 
-  // PUT /projects/update/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
+  // PUT /projects/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
   public updateProject(id: number, project: Project): Observable<Project> {
-    return this.http.put<Project>(`${this.apiServerUrl}/projects/update/${id}`, project);
+    return this.http.put<Project>(`${this.apiServerUrl}/projects/${id}`, project);
   }
 
   public deleteProject(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiServerUrl}/projects/delete/${id}`);
+    return this.http.delete<void>(`${this.apiServerUrl}/projects/${id}`);
   }
 }

@@ -14,12 +14,12 @@ export class ExperienceService {
   constructor(private http:HttpClient) { }
 
   public getExperience():Observable<Experience[]> {
-    return this.http.get<Experience[]>(`${this.apiServerUrl}/experience/all`);
+    return this.http.get<Experience[]>(`${this.apiServerUrl}/experience`);
   }
 
-  // POST /experience/add con el dato del formulario (experience, en minúscula).
+  // POST /experience con el dato del formulario (experience, en minúscula).
   public addExperience(experience : Experience):Observable<Experience> {
-    return this.http.post<Experience>(`${this.apiServerUrl}/experience/add`, experience);
+    return this.http.post<Experience>(`${this.apiServerUrl}/experience`, experience);
   }
 
   // PUT /experience/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
