@@ -47,32 +47,34 @@
         </button>
       </div>
       <div class="modal-body">
-        <form [formGroup]="form">
+        <form [formGroup]="form" (input)="errorResumen = ''">
           <div class="form-group">
             <label for="fullName">Nombre</label>
-            <input type="text" class="form-control" id="fullName" formControlName="fullName">
-            <div *ngIf="fullName?.invalid && (fullName?.dirty || fullName?.touched)" class="alert">
-              <div *ngIf="fullName?.errors?.['required']" class="text-danger">El nombre y apellido es obligatorio.</div>
-              <div *ngIf="fullName?.errors?.['minlength']" class="text-danger">El nombre y apellido debe tener un mínimo de 4 caracteres.</div>
-            </div>
+            <input type="text" class="form-control" id="fullName" formControlName="fullName" [class.is-invalid]="invalido('fullName')">
+            <small class="text-danger" *ngIf="invalido('fullName')">{{ mensajeError('fullName') }}</small>
           </div>
           <div class="form-group">
             <label for="position">Posición</label>
-            <input type="text" class="form-control" id="position" formControlName="position">
+            <input type="text" class="form-control" id="position" formControlName="position" [class.is-invalid]="invalido('position')">
+            <small class="text-danger" *ngIf="invalido('position')">{{ mensajeError('position') }}</small>
           </div>
           <div class="form-group">
             <label for="location">Residencia</label>
-            <input type="text" class="form-control" id="location" formControlName="location">
+            <input type="text" class="form-control" id="location" formControlName="location" [class.is-invalid]="invalido('location')">
+            <small class="text-danger" *ngIf="invalido('location')">{{ mensajeError('location') }}</small>
           </div>
           <div class="form-group">
             <label for="urlImage">URL foto de perfil</label>
-            <input type="text" class="form-control" id="urlImage" formControlName="urlImage">
+            <input type="text" class="form-control" id="urlImage" formControlName="urlImage" [class.is-invalid]="invalido('urlImage')" placeholder="https://...">
+            <small class="text-danger" *ngIf="invalido('urlImage')">{{ mensajeError('urlImage') }}</small>
           </div>
           <div class="form-group">
-            <label for="urlImage">Editar Acerca de mi</label>
-            <textarea type="text" class="form-control" id="about" rows="3" formControlName="about"></textarea>
+            <label for="about">Editar Acerca de mí</label>
+            <textarea class="form-control" id="about" rows="3" formControlName="about" [class.is-invalid]="invalido('about')"></textarea>
+            <small class="text-danger" *ngIf="invalido('about')">{{ mensajeError('about') }}</small>
           </div>
         </form>
+        <div class="alert alert-danger mb-0" *ngIf="errorResumen">{{ errorResumen }}</div>
         <div class="modal-footer">
           <button type="button" id="cerrarEditPersona_Info" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
           <button type="button" class="btn btn-primary" (click)="guardarEditPersona()">Guardar</button>

@@ -14,6 +14,17 @@ export class HeaderComponent implements OnInit {
   form!: FormGroup;
   // Los botones de editar se ven solo con sesión iniciada.
   usuarioAutenticado$ = this.auth.isLoggedIn$;
+  // Resumen de qué campos están mal, para mostrar arriba del botón Guardar.
+  errorResumen = '';
+
+  // Nombre de cada campo tal como se ve en el formulario.
+  private readonly etiquetas: { [campo: string]: string } = {
+    fullName: 'Nombre',
+    position: 'Posición',
+    location: 'Residencia',
+    urlImage: 'URL foto de perfil',
+    about: 'Acerca de mí',
+  };
 
   constructor(private pServ: PersonaService, private fBuilder: FormBuilder, private auth: AuthService)
 {
@@ -45,6 +56,7 @@ export class HeaderComponent implements OnInit {
 
       this.pServ.editarDatosPersona(this.form.value).subscribe((data) => {
           this.persona = editarPersona;
+          this.errorResumen = '';
           this.form.reset();
           document.getElementById('cerrarEditPersona_Info')?.click();
         },
@@ -54,11 +66,38 @@ export class HeaderComponent implements OnInit {
       );
     } else {
       this.form.markAllAsTouched();
-      alert('Hay errores');
+      const malos = Object.keys(this.etiquetas).filter(c => this.form.get(c)?.invalid);
+      this.errorResumen = 'Revisá: ' + malos.map(c => this.etiquetas[c]).join(', ') + '.';
     }
   }
 
+  // true si el campo está mal y ya lo tocaron (o se intentó guardar).
+  invalido(campo: string): boolean {
+    const c = this.form.get(campo);
+    return !!c && c.invalid && (c.dirty || c.touched);
+  }
+
+  // El mensaje concreto de lo que está mal en ese campo.
+  mensajeError(campo: string): string {
+    const errores = this.form.get(campo)?.errors;
+    if (!errores) {
+      return '';
+    }
+    if (errores['required']) {
+      return 'Este campo es obligatorio.';
+    }
+    if (errores['minlength']) {
+      return `Tiene que tener al menos ${errores['minlength'].requiredLength} caracteres.`;
+    }
+    if (errores['pattern'] && campo === 'urlImage') {
+      return 'Tiene que ser una dirección web que empiece con http:// o https://';
+    }
+    return 'Revisá este campo.';
+  }
+
   mostrarPlaceholderEditPersonaInfo() {
+    this.errorResumen = '';
+    this.form.markAsUntouched();
     this.form.get('fullName')?.setValue(this.persona.fullName);
     this.form.get('position')?.setValue(this.persona.position);
     this.form.get('location')?.setValue(this.persona.location);
