@@ -1,114 +1,73 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { AuthService } from 'src/app/servicios/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { Skills } from 'src/app/modelos/skills';
+import { AuthService } from 'src/app/servicios/auth.service';
 import { SkillsService } from 'src/app/servicios/skills.service';
+import { Campo } from '../item-editable/item-editable.component';
 
+// Skills ya no tiene su propia lógica de editar: usa <app-item-editable>.
+// Acá solo queda qué campos tiene, cómo hablar con el back y la lista.
 @Component({
   selector: 'app-skills',
   templateUrl: './skills.component.html',
   styleUrls: ['./skills.component.css']
 })
 export class SkillsComponent implements OnInit {
-  // Los botones de editar se ven solo con sesión iniciada.
   public isLoggedIn$ = this.auth.isLoggedIn$;
   public skillsList: Skills[] = [];
-
-  // Editar en el lugar: se edita una copia (borrador), no el original.
-  // Cancelar solo descarta el borrador; Guardar manda el borrador al back.
-  public editingId: number | null = null;
-  public draft: Skills = this.emptySkill();
-
   public adding = false;
-  public newSkill: Skills = this.emptySkill();
+  public nueva = new Skills('', '', 50);
+
+  public campos: Campo[] = [
+    { clave: 'nombre', etiqueta: 'Nombre', requerido: true, placeholder: 'Angular' },
+    { clave: 'foto', etiqueta: 'URL del logo (opcional)', placeholder: 'https://...' },
+    { clave: 'porcentaje', etiqueta: 'Nivel (%)', tipo: 'number', requerido: true, min: 0, max: 100 },
+  ];
 
   constructor(private skillsService: SkillsService, private auth: AuthService) { }
 
   ngOnInit(): void {
-    this.getSkills();
-  }
-
-  public getSkills(): void {
     this.skillsService.getSkills().subscribe({
-      next: (response: Skills[]) => this.skillsList = response,
-      error: (error: HttpErrorResponse) => alert(error.message),
+      next: (lista: Skills[]) => this.skillsList = lista,
+      error: (error: HttpErrorResponse) => console.error(error.message),
     });
   }
 
-  // Ver
-
-  public width(skill: Skills): string {
-    const p = Math.max(0, Math.min(100, Number(skill.porcentaje) || 0));
-    return p + '%';
-  }
-
-  // Crear
-
   public startAdd(): void {
-    this.newSkill = this.emptySkill();
+    this.nueva = new Skills('', '', 50);
     this.adding = true;
   }
 
-  public cancelAdd(): void {
-    this.adding = false;
-  }
-
-  public saveNew(): void {
-    this.skillsService.addSkill(this.toBody(this.newSkill)).subscribe({
-      next: () => {
+  public crear(skill: Skills): void {
+    this.skillsService.addSkill(this.cuerpo(skill)).subscribe({
+      next: (creada: Skills) => {
+        this.skillsList = [...this.skillsList, creada];
         this.adding = false;
-        this.getSkills();
       },
-      error: (error: HttpErrorResponse) => alert(error.message),
+      error: (error: HttpErrorResponse) => alert('No se pudo guardar: ' + error.message),
     });
   }
 
-  // Editar
-
-  public startEdit(skill: Skills): void {
-    this.editingId = skill.id!;
-    this.draft = { ...skill };
-  }
-
-  public cancelEdit(): void {
-    this.editingId = null;
-  }
-
-  public saveEdit(): void {
-    const id = this.editingId!;
-    this.skillsService.updateSkill(id, this.toBody(this.draft)).subscribe({
-      next: (updated: Skills) => {
-        this.skillsList = this.skillsList.map(s => s.id === id ? updated : s);
-        this.editingId = null;
-      },
-      error: (error: HttpErrorResponse) => alert(error.message),
+  public actualizar(skill: Skills): void {
+    this.skillsService.updateSkill(skill.id!, this.cuerpo(skill)).subscribe({
+      next: (nueva: Skills) => this.skillsList = this.skillsList.map(s => s.id === nueva.id ? nueva : s),
+      error: (error: HttpErrorResponse) => alert('No se pudo guardar: ' + error.message),
     });
   }
 
-  // Borrar
-
-  public onDelete(skill: Skills): void {
-    if (!confirm(`¿Borrar "${skill.nombre}"?`)) {
-      return;
-    }
+  public eliminar(skill: Skills): void {
     this.skillsService.deleteSkill(skill.id!).subscribe({
       next: () => this.skillsList = this.skillsList.filter(s => s.id !== skill.id),
-      error: (error: HttpErrorResponse) => alert(error.message),
+      error: (error: HttpErrorResponse) => alert('No se pudo borrar: ' + error.message),
     });
   }
 
-  // Los campos usan una plantilla compartida, así que la validación va acá.
-  public isValid(skill: Skills): boolean {
-    const p = Number(skill.porcentaje);
-    return !!skill.nombre?.trim() && skill.porcentaje !== null && p >= 0 && p <= 100;
-  }
-
-  private emptySkill(): Skills {
-    return new Skills('', '', 50);
+  public width(skill: Skills): string {
+    return Math.max(0, Math.min(100, Number(skill.porcentaje) || 0)) + '%';
   }
 
   // Solo los campos que el back espera; el id va en la URL.
-  private toBody(skill: Skills): Skills {
-    return new Skills(skill.nombre, skill.foto, Number(skill.porcentaje));
+  private cuerpo(s: Skills): Skills {
+    return new Skills(s.nombre, s.foto, s.porcentaje);
   }
 }

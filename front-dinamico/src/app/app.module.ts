@@ -15,6 +15,7 @@ import { AddExperienceComponent } from './componentes/experience/add-experience.
 import { HomeComponent } from './componentes/home/home.component';
 import { LoginComponent } from './componentes/login/login.component';
 import { AppRoutingModule } from './app-routing.module';
+import { ItemEditableComponent } from './componentes/item-editable/item-editable.component';
 import { PruebaComponent } from './componentes/prueba/prueba.component';
 
 @NgModule({
@@ -30,6 +31,7 @@ import { PruebaComponent } from './componentes/prueba/prueba.component';
     HomeComponent,
     LoginComponent,
     PruebaComponent,
+    ItemEditableComponent,
   ],
   imports: [
     BrowserModule,
