@@ -1,25 +1,59 @@
 <!-- experiencia -->
 <section class="p-5" id="experience">
   <div class="container">
-    <h1 class="mb-4">Experiencia</h1>
-    <button *ngIf="isLoggedIn$ | async" type="button"  class="btn btn-primary btn-sm" routerLink="/agregarexperiencia">Nueva Experiencia</button>
-
+    <div class="mb-4">
+      <h1 class="d-inline mr-3">Experiencia</h1>
+      <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-primary btn-sm" routerLink="/agregarexperiencia">
+        <i class="fa fa-plus"></i> Nueva experiencia
+      </button>
+    </div>
 
     <div class="flex-row">
       <ul class="list-unstyled">
-          <li class="flex-column flex-md-row media" *ngFor="let experience of experienceList">
-          <img class="align-self-center mr-4" [src]="experience.urlImage" alt="Generic placeholder image">
-          <div class="media-body">
-            <h5 class="mt-0 mb-1">{{experience.position}}</h5>
-            <p class="mb-1">{{experience.mode}}</p>
-            <h6 class=""><time>{{experience.start}}</time> - <time>{{experience.end}}</time></h6>
+        <li class="mb-4" *ngFor="let experience of experienceList">
+          <!-- Ver -->
+          <div *ngIf="editingId !== experience.id" class="flex-column flex-md-row media">
+            <img *ngIf="experience.urlImage" class="align-self-center mr-4" [src]="experience.urlImage" [alt]="experience.position">
+            <div class="media-body">
+              <h5 class="mt-0 mb-1">{{experience.position}}</h5>
+              <p class="mb-1">{{experience.mode}}</p>
+              <h6 class=""><time>{{experience.start}}</time> - <time>{{experience.end || 'actualidad'}}</time></h6>
+            </div>
+            <ng-container *ngIf="isLoggedIn$ | async">
+              <button type="button" class="btn btn-primary btn-sm mr-2" title="Editar" (click)="startEdit(experience)"><i class="fa fa-pen"></i></button>
+              <button type="button" class="btn btn-secondary btn-sm" title="Borrar" (click)="onDelete(experience)"><i class="fa fa-trash"></i></button>
+            </ng-container>
           </div>
-          <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-primary btn-sm mr-2"><i class="fa fa-pen"></i></button>
-          <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-secondary btn-sm"><i class="fa fa-trash"></i></button>
+
+          <!-- Editar en el lugar -->
+          <form *ngIf="editingId === experience.id" (ngSubmit)="saveEdit()">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="editExpPosition">Puesto</label>
+                <input class="form-control" id="editExpPosition" [(ngModel)]="draft.position" [ngModelOptions]="{ standalone: true }" required>
+              </div>
+              <div class="form-group col-md-6">
+                <label for="editExpMode">Modalidad</label>
+                <input class="form-control" id="editExpMode" [(ngModel)]="draft.mode" [ngModelOptions]="{ standalone: true }">
+              </div>
+              <div class="form-group col-md-2">
+                <label for="editExpStart">Desde</label>
+                <input type="number" class="form-control" id="editExpStart" [(ngModel)]="draft.start" [ngModelOptions]="{ standalone: true }" required>
+              </div>
+              <div class="form-group col-md-2">
+                <label for="editExpEnd">Hasta</label>
+                <input type="number" class="form-control" id="editExpEnd" [(ngModel)]="draft.end" [ngModelOptions]="{ standalone: true }" placeholder="vacío = actual">
+              </div>
+              <div class="form-group col-md-8">
+                <label for="editExpUrlImage">URL del logo (opcional)</label>
+                <input class="form-control" id="editExpUrlImage" [(ngModel)]="draft.urlImage" [ngModelOptions]="{ standalone: true }" placeholder="https://...">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm mr-2" [disabled]="!isValid(draft)">Guardar</button>
+            <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEdit()">Cancelar</button>
+          </form>
         </li>
       </ul>
     </div>
   </div>
 </section>
-
-

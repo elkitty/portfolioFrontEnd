@@ -38,7 +38,7 @@ export class PersonaService {
   }
 
   obtenerDatosPersonas(): Observable<Persona[]> {
-    return this.http.get<Persona[]>(`${this.apiServerUrl}/persona`);
+    return this.http.get<Persona[]>(`${this.apiServerUrl}/persona/all`);
   }
 
   public deletePersona(id : any):Observable<void> {
