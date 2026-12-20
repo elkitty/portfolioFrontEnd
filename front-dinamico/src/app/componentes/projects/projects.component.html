@@ -21,7 +21,7 @@
       <div class="card-body">
         <!-- Ver -->
         <div *ngIf="editingId !== project.id" class="media flex-column flex-md-row">
-          <img *ngIf="project.urlImage" class="align-self-center mr-4 mb-2" [src]="project.urlImage" [alt]="project.name" style="max-width: 160px">
+          <img *ngIf="project.urlImage" class="img-project align-self-center mr-4 mb-2 mb-md-0" [src]="project.urlImage" [alt]="project.name">
           <div class="media-body">
             <h5 class="card-title mb-1">
               {{ project.name }}

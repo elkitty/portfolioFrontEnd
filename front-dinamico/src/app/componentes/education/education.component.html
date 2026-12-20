@@ -20,7 +20,7 @@
         <li class="mb-4" *ngFor="let education of educationList">
           <!-- Ver -->
           <div *ngIf="editingId !== education.id" class="flex-column flex-md-row media">
-            <img *ngIf="education.urlImage" class="align-self-center mr-4" [src]="education.urlImage" [alt]="education.school">
+            <img *ngIf="education.urlImage" class="img-logo align-self-center mr-4 mb-2 mb-md-0" [src]="education.urlImage" [alt]="education.school">
             <div class="media-body">
               <h5 class="mt-0 mb-1">{{education.school}}</h5>
               <p class="mb-1">{{education.title}}</p>
