@@ -9,6 +9,7 @@ export interface Campo {
   min?: number;
   max?: number;
   placeholder?: string;
+  ancho?: string;                         // clase de Bootstrap, ej. 'col-md-6'; por defecto 'col-md'
 }
 
 // La "máquina de editar" que se escribe una sola vez:

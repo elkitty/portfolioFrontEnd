@@ -11,7 +11,6 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AuthInterceptor } from './helpers/auth.interceptor';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { EducationComponent } from './componentes/education/education.component';
-import { AddExperienceComponent } from './componentes/experience/add-experience.component';
 import { HomeComponent } from './componentes/home/home.component';
 import { LoginComponent } from './componentes/login/login.component';
 import { AppRoutingModule } from './app-routing.module';
@@ -27,7 +26,6 @@ import { PruebaComponent } from './componentes/prueba/prueba.component';
     SkillsComponent,
     ProjectsComponent,
     EducationComponent,
-    AddExperienceComponent,
     HomeComponent,
     LoginComponent,
     PruebaComponent,

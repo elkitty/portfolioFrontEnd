@@ -10,7 +10,7 @@
 <!-- Editar (o crear): un formulario armado a partir de la lista de campos -->
 <form *ngIf="editando" (ngSubmit)="confirmar()">
   <div class="form-row">
-    <div class="form-group col" *ngFor="let c of campos">
+    <div class="form-group" [ngClass]="c.ancho || 'col-md'" *ngFor="let c of campos">
       <label [for]="uid + c.clave">{{ c.etiqueta }}</label>
       <textarea *ngIf="c.tipo === 'textarea'" class="form-control" rows="3" [id]="uid + c.clave" [name]="c.clave"
                 [(ngModel)]="borrador[c.clave]" [placeholder]="c.placeholder || ''"></textarea>

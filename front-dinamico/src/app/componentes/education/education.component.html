@@ -8,64 +8,24 @@
       </button>
     </div>
 
-    <!-- Crear -->
-    <form *ngIf="adding" (ngSubmit)="saveNew()" class="mb-4">
-      <ng-container *ngTemplateOutlet="campos; context: { $implicit: newEducation, prefix: 'newEdu' }"></ng-container>
-      <button type="submit" class="btn btn-primary btn-sm mr-2" [disabled]="!isValid(newEducation)">Guardar</button>
-      <button type="button" class="btn btn-secondary btn-sm" (click)="cancelAdd()">Cancelar</button>
-    </form>
+    <!-- Crear = editar un ítem vacío -->
+    <app-item-editable *ngIf="adding" class="d-block mb-4"
+        [item]="nueva" [campos]="campos" [empezarEditando]="true"
+        (guardar)="crear($event)" (cancelado)="adding = false">
+    </app-item-editable>
 
-    <div class="flex-row">
-      <ul class="list-unstyled">
-        <li class="mb-4" *ngFor="let education of educationList">
-          <!-- Ver -->
-          <div *ngIf="editingId !== education.id" class="flex-column flex-md-row media">
-            <img *ngIf="education.urlImage" class="img-logo align-self-center mr-4 mb-2 mb-md-0" [src]="education.urlImage" [alt]="education.school">
-            <div class="media-body">
-              <h5 class="mt-0 mb-1">{{education.school}}</h5>
-              <p class="mb-1">{{education.title}}</p>
-              <h6 class=""><time>{{education.start}}</time> - <time>{{education.end || 'actualidad'}}</time></h6>
-            </div>
-            <ng-container *ngIf="isLoggedIn$ | async">
-              <button type="button" class="btn btn-primary btn-sm mr-2" title="Editar" (click)="startEdit(education)"><i class="fa fa-pen"></i></button>
-              <button type="button" class="btn btn-secondary btn-sm" title="Borrar" (click)="onDelete(education)"><i class="fa fa-trash"></i></button>
-            </ng-container>
-          </div>
-
-          <!-- Editar en el lugar -->
-          <form *ngIf="editingId === education.id" (ngSubmit)="saveEdit()">
-            <ng-container *ngTemplateOutlet="campos; context: { $implicit: draft, prefix: 'editEdu' }"></ng-container>
-            <button type="submit" class="btn btn-primary btn-sm mr-2" [disabled]="!isValid(draft)">Guardar</button>
-            <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEdit()">Cancelar</button>
-          </form>
-        </li>
-      </ul>
-    </div>
+    <app-item-editable *ngFor="let education of educationList" class="d-block mb-4"
+        [item]="education" [campos]="campos" [puedeEditar]="isLoggedIn$ | async"
+        [nombre]="education.title + ' de ' + education.school"
+        (guardar)="actualizar($event)" (borrar)="eliminar($event)">
+      <div class="media flex-column flex-md-row">
+        <img *ngIf="education.urlImage" class="img-logo align-self-center mr-4 mb-2 mb-md-0" [src]="education.urlImage" [alt]="education.school">
+        <div class="media-body">
+          <h5 class="mt-0 mb-1">{{ education.school }}</h5>
+          <p class="mb-1">{{ education.title }}</p>
+          <h6><time>{{ education.start }}</time> - <time>{{ education.end || 'actualidad' }}</time></h6>
+        </div>
+      </div>
+    </app-item-editable>
   </div>
 </section>
-
-<!-- Campos del formulario, compartidos entre crear y editar -->
-<ng-template #campos let-e let-prefix="prefix">
-  <div class="form-row">
-    <div class="form-group col-md-6">
-      <label [for]="prefix + 'School'">Institución</label>
-      <input class="form-control" [id]="prefix + 'School'" [(ngModel)]="e.school" [ngModelOptions]="{ standalone: true }" required placeholder="Universidad de Buenos Aires">
-    </div>
-    <div class="form-group col-md-6">
-      <label [for]="prefix + 'Title'">Título</label>
-      <input class="form-control" [id]="prefix + 'Title'" [(ngModel)]="e.title" [ngModelOptions]="{ standalone: true }" required>
-    </div>
-    <div class="form-group col-md-2">
-      <label [for]="prefix + 'Start'">Desde</label>
-      <input type="number" class="form-control" [id]="prefix + 'Start'" [(ngModel)]="e.start" [ngModelOptions]="{ standalone: true }" required placeholder="2020">
-    </div>
-    <div class="form-group col-md-2">
-      <label [for]="prefix + 'End'">Hasta</label>
-      <input type="number" class="form-control" [id]="prefix + 'End'" [(ngModel)]="e.end" [ngModelOptions]="{ standalone: true }" placeholder="vacío = actual">
-    </div>
-    <div class="form-group col-md-8">
-      <label [for]="prefix + 'UrlImage'">URL del logo (opcional)</label>
-      <input class="form-control" [id]="prefix + 'UrlImage'" [(ngModel)]="e.urlImage" [ngModelOptions]="{ standalone: true }" placeholder="https://...">
-    </div>
-  </div>
-</ng-template>

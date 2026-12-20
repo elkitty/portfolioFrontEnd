@@ -8,67 +8,31 @@
       </button>
     </div>
 
-    <!-- Crear -->
-    <form *ngIf="adding" (ngSubmit)="saveNew()" class="mb-4">
-      <ng-container *ngTemplateOutlet="campos; context: { $implicit: newProject, prefix: 'newProj' }"></ng-container>
-      <button type="submit" class="btn btn-primary btn-sm mr-2" [disabled]="!isValid(newProject)">Guardar</button>
-      <button type="button" class="btn btn-secondary btn-sm" (click)="cancelAdd()">Cancelar</button>
-    </form>
+    <!-- Crear = editar un ítem vacío -->
+    <app-item-editable *ngIf="adding" class="d-block mb-4"
+        [item]="nuevo" [campos]="campos" [empezarEditando]="true"
+        (guardar)="crear($event)" (cancelado)="adding = false">
+    </app-item-editable>
 
     <p *ngIf="projectList.length === 0 && !adding" class="text-muted">Todavía no hay proyectos cargados.</p>
 
     <div class="card mb-4" *ngFor="let project of projectList">
       <div class="card-body">
-        <!-- Ver -->
-        <div *ngIf="editingId !== project.id" class="media flex-column flex-md-row">
-          <img *ngIf="project.urlImage" class="img-project align-self-center mr-4 mb-2 mb-md-0" [src]="project.urlImage" [alt]="project.name">
-          <div class="media-body">
-            <h5 class="card-title mb-1">
-              {{ project.name }}
-              <small *ngIf="project.year" class="text-muted">· {{ project.year }}</small>
-            </h5>
-            <p class="card-text mb-1">{{ project.description }}</p>
-            <a *ngIf="project.url" [href]="project.url" target="_blank" rel="noopener">Ver proyecto</a>
+        <app-item-editable [item]="project" [campos]="campos" [puedeEditar]="isLoggedIn$ | async" [nombre]="project.name"
+            (guardar)="actualizar($event)" (borrar)="eliminar($event)">
+          <div class="media flex-column flex-md-row">
+            <img *ngIf="project.urlImage" class="img-project align-self-center mr-4 mb-2 mb-md-0" [src]="project.urlImage" [alt]="project.name">
+            <div class="media-body">
+              <h5 class="card-title mb-1">
+                {{ project.name }}
+                <small *ngIf="project.year" class="text-muted">· {{ project.year }}</small>
+              </h5>
+              <p class="card-text mb-1">{{ project.description }}</p>
+              <a *ngIf="project.url" [href]="project.url" target="_blank" rel="noopener">Ver proyecto</a>
+            </div>
           </div>
-          <div *ngIf="isLoggedIn$ | async">
-            <button type="button" class="btn btn-primary btn-sm mr-2" title="Editar" (click)="startEdit(project)"><i class="fa fa-pen"></i></button>
-            <button type="button" class="btn btn-secondary btn-sm" title="Borrar" (click)="onDelete(project)"><i class="fa fa-trash"></i></button>
-          </div>
-        </div>
-
-        <!-- Editar en el lugar -->
-        <form *ngIf="editingId === project.id" (ngSubmit)="saveEdit()">
-          <ng-container *ngTemplateOutlet="campos; context: { $implicit: draft, prefix: 'editProj' }"></ng-container>
-          <button type="submit" class="btn btn-primary btn-sm mr-2" [disabled]="!isValid(draft)">Guardar</button>
-          <button type="button" class="btn btn-secondary btn-sm" (click)="cancelEdit()">Cancelar</button>
-        </form>
+        </app-item-editable>
       </div>
     </div>
   </div>
 </section>
-
-<!-- Campos del formulario, compartidos entre crear y editar -->
-<ng-template #campos let-p let-prefix="prefix">
-  <div class="form-row">
-    <div class="form-group col-md-9">
-      <label [for]="prefix + 'Name'">Nombre</label>
-      <input class="form-control" [id]="prefix + 'Name'" [(ngModel)]="p.name" [ngModelOptions]="{ standalone: true }" required>
-    </div>
-    <div class="form-group col-md-3">
-      <label [for]="prefix + 'Year'">Año</label>
-      <input type="number" class="form-control" [id]="prefix + 'Year'" [(ngModel)]="p.year" [ngModelOptions]="{ standalone: true }" placeholder="2026">
-    </div>
-    <div class="form-group col-12">
-      <label [for]="prefix + 'Description'">Descripción</label>
-      <textarea class="form-control" rows="3" [id]="prefix + 'Description'" [(ngModel)]="p.description" [ngModelOptions]="{ standalone: true }"></textarea>
-    </div>
-    <div class="form-group col-md-6">
-      <label [for]="prefix + 'Url'">Link al repo o demo (opcional)</label>
-      <input class="form-control" [id]="prefix + 'Url'" [(ngModel)]="p.url" [ngModelOptions]="{ standalone: true }" placeholder="https://github.com/...">
-    </div>
-    <div class="form-group col-md-6">
-      <label [for]="prefix + 'UrlImage'">URL de una imagen (opcional)</label>
-      <input class="form-control" [id]="prefix + 'UrlImage'" [(ngModel)]="p.urlImage" [ngModelOptions]="{ standalone: true }" placeholder="https://...">
-    </div>
-  </div>
-</ng-template>
