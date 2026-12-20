@@ -5,6 +5,9 @@ import { Persona } from 'src/app/modelos/persona';
 import { environment } from 'src/environments/environment';
 import { tap } from 'rxjs/operators';
 
+// El portfolio es de una sola persona: la 1.
+const PERSONA_ID = 1;
+
 @Injectable({
   providedIn: 'root'
 })
@@ -20,16 +23,15 @@ export class PersonaService {
   }
 
   obtenerDatosPersona(): Observable<Persona> {
-    return this.http.get<Persona>(`${this.apiServerUrl}/persona/1`);
+    return this.http.get<Persona>(`${this.apiServerUrl}/persona/${PERSONA_ID}`);
   }
 
   editarDatosPersona(persona:Persona): Observable<any> {
-    return this.http.put<Persona>(`${this.apiServerUrl}/persona/update`, persona);
-    // return this.http.put('http://localhost:3000/posts/1', persona);
+    return this.http.put<Persona>(`${this.apiServerUrl}/persona/${PERSONA_ID}`, persona);
   }
 
   agregarPersona(persona:Persona): Observable<any> {
-    return this.http.put<Persona>(`${this.apiServerUrl}/persona/update`, persona)
+    return this.http.put<Persona>(`${this.apiServerUrl}/persona/${PERSONA_ID}`, persona)
     .pipe(
       tap(() => {
         this._refresh$.next();
@@ -38,7 +40,7 @@ export class PersonaService {
   }
 
   obtenerDatosPersonas(): Observable<Persona[]> {
-    return this.http.get<Persona[]>(`${this.apiServerUrl}/persona/all`);
+    return this.http.get<Persona[]>(`${this.apiServerUrl}/persona`);
   }
 
   public deletePersona(id : any):Observable<void> {

@@ -13,19 +13,19 @@ export class SkillsService {
   constructor(private http: HttpClient) { }
 
   public getSkills(): Observable<Skills[]> {
-    return this.http.get<Skills[]>(`${this.apiServerUrl}/skills/all`);
+    return this.http.get<Skills[]>(`${this.apiServerUrl}/skills`);
   }
 
   public addSkill(skill: Skills): Observable<Skills> {
-    return this.http.post<Skills>(`${this.apiServerUrl}/skills/add`, skill);
+    return this.http.post<Skills>(`${this.apiServerUrl}/skills`, skill);
   }
 
-  // PUT /skills/update/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
+  // PUT /skills/{id}: el id va en la URL, así el back edita esa fila y no crea otra.
   public updateSkill(id: number, skill: Skills): Observable<Skills> {
-    return this.http.put<Skills>(`${this.apiServerUrl}/skills/update/${id}`, skill);
+    return this.http.put<Skills>(`${this.apiServerUrl}/skills/${id}`, skill);
   }
 
   public deleteSkill(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiServerUrl}/skills/delete/${id}`);
+    return this.http.delete<void>(`${this.apiServerUrl}/skills/${id}`);
   }
 }
