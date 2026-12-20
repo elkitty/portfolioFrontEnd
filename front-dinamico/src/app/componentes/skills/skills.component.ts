@@ -20,7 +20,7 @@ export class SkillsComponent implements OnInit {
 
   public campos: Campo[] = [
     { clave: 'nombre', etiqueta: 'Nombre', requerido: true, placeholder: 'Angular' },
-    { clave: 'foto', etiqueta: 'URL del logo (opcional)', placeholder: 'https://...' },
+    { clave: 'foto', etiqueta: 'Logo', placeholder: 'https://... (opcional)' },
     { clave: 'porcentaje', etiqueta: 'Nivel (%)', tipo: 'number', requerido: true, min: 0, max: 100 },
   ];
 

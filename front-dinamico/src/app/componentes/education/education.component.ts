@@ -22,7 +22,7 @@ export class EducationComponent implements OnInit {
     { clave: 'title', etiqueta: 'Título', requerido: true, ancho: 'col-md-6' },
     { clave: 'start', etiqueta: 'Desde', tipo: 'number', requerido: true, ancho: 'col-6', placeholder: '2020' },
     { clave: 'end', etiqueta: 'Hasta', tipo: 'number', ancho: 'col-6', placeholder: 'vacío = actual' },
-    { clave: 'urlImage', etiqueta: 'URL del logo (opcional)', ancho: 'col-12', placeholder: 'https://...' },
+    { clave: 'urlImage', etiqueta: 'Logo', ancho: 'col-12', placeholder: 'https://... (opcional)' },
   ];
 
   constructor(private educationService: EducationService, private auth: AuthService) {}

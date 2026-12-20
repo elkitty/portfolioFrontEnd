@@ -21,8 +21,8 @@ export class ProjectsComponent implements OnInit {
     { clave: 'name', etiqueta: 'Nombre', requerido: true, ancho: 'col-md-9' },
     { clave: 'year', etiqueta: 'Año', tipo: 'number', ancho: 'col-md-3', placeholder: '2026' },
     { clave: 'description', etiqueta: 'Descripción', tipo: 'textarea', ancho: 'col-12' },
-    { clave: 'url', etiqueta: 'Link al repo o demo (opcional)', ancho: 'col-md-6', placeholder: 'https://github.com/...' },
-    { clave: 'urlImage', etiqueta: 'URL de una imagen (opcional)', ancho: 'col-md-6', placeholder: 'https://...' },
+    { clave: 'url', etiqueta: 'Link', ancho: 'col-md-6', placeholder: 'https://github.com/... (opcional)' },
+    { clave: 'urlImage', etiqueta: 'Imagen', ancho: 'col-md-6', placeholder: 'https://... (opcional)' },
   ];
 
   constructor(private projectService: ProjectService, private auth: AuthService) { }

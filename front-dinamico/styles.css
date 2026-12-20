@@ -1,0 +1,9 @@
+
+/* Etiquetas en una sola línea: si no entran se cortan con "…" y los
+   inputs de una fila quedan siempre alineados. */
+app-item-editable .etiqueta {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
