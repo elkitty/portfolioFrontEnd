@@ -2,8 +2,8 @@
 <div *ngIf="!editando" class="d-flex align-items-start">
   <div class="flex-grow-1"><ng-content></ng-content></div>
   <div *ngIf="puedeEditar" class="ml-2 text-nowrap">
-    <button type="button" class="btn btn-primary btn-sm mr-2" title="Editar" (click)="empezar()"><i class="fa fa-pen"></i></button>
-    <button *ngIf="puedeBorrar" type="button" class="btn btn-secondary btn-sm" title="Borrar" (click)="pedirBorrar()"><i class="fa fa-trash"></i></button>
+    <button type="button" class="btn btn-icono mr-1" title="Editar" (click)="empezar()"><i class="bi bi-pencil"></i></button>
+    <button *ngIf="puedeBorrar" type="button" class="btn btn-icono btn-icono-borrar" title="Borrar" (click)="pedirBorrar()"><i class="bi bi-trash"></i></button>
   </div>
 </div>
 

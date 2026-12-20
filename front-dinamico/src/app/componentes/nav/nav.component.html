@@ -1,23 +1,28 @@
-<!-- nav -->
-<nav class="navbar navbar-expand-md navbar-dark bg-dark" id="nav-bar">
-  <div class="container">
-      <a class="navbar-brand" href="#">AP | Mariano Mello</a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav ml-auto">
-              <li class="nav-item">
-                  <a class="nav-link px-1 mx-1 py-3 my-n2" href="#"><i class="fa fa-linkedin"></i><span class="sr-only">Linkedin</span></a>
-              </li>
-              <li class="nav-item">
-                  <a class="nav-link px-1 mx-1 py-3 my-n2" href="#"><i class="fa fa-github"></i><span class="sr-only">GitHub</span></a>
-              </li>
-          </ul>
-          <!-- <button type="button" (click)="login()" class="btn btn-primary d-lg-inline-block mb-3 mb-md-0 ml-md-3">login</button> -->
-          <button *ngIf="!(isLoggedIn$ | async)" type="button" class="btn btn-primary btn-sm" routerLink="/login">Iniciar sesión</button>
-          <button *ngIf="isLoggedIn$ | async" type="button" class="btn btn-outline-light btn-sm" (click)="logout()">Cerrar sesión</button>
-          <!-- <a href="/login" class="btn btn-primary d-lg-inline-block mb-3 mb-md-0 ml-md-3" role="button" aria-pressed="true">Login</a> -->
-      </div>
+<!-- Botón para abrir/cerrar la barra (solo en pantallas chicas) -->
+<button type="button" class="toggler" (click)="alternar()" [attr.aria-label]="abierta ? 'Cerrar menú' : 'Abrir menú'">
+  <i class="bi" [ngClass]="abierta ? 'bi-x-lg' : 'bi-list'"></i>
+</button>
+
+<nav class="sidebar" [class.oculta]="!abierta">
+  <div class="perfil">
+    <img *ngIf="persona?.urlImage" class="foto" [src]="persona?.urlImage" [alt]="persona?.fullName">
+    <h1 class="nombre"><a (click)="ir('inicio')">{{ persona?.fullName }}</a></h1>
+    <ul class="social">
+      <li><a href="https://github.com/elkitty" target="_blank" rel="noopener" title="GitHub"><i class="bi bi-github"></i></a></li>
+    </ul>
   </div>
+
+  <ul class="menu">
+    <li *ngFor="let s of secciones">
+      <a (click)="ir(s.id)" tabindex="0" (keyup.enter)="ir(s.id)"><i class="bi" [ngClass]="s.icono"></i>{{ s.texto }}</a>
+    </li>
+    <li *ngIf="!(isLoggedIn$ | async)">
+      <a routerLink="/login"><i class="bi bi-box-arrow-in-right"></i>Iniciar sesión</a>
+    </li>
+    <li *ngIf="isLoggedIn$ | async">
+      <a (click)="logout()" tabindex="0" (keyup.enter)="logout()"><i class="bi bi-box-arrow-left"></i>Cerrar sesión</a>
+    </li>
+  </ul>
+
+  <img class="ap-logo" src="assets/AP-logo.png" alt="Argentina Programa">
 </nav>

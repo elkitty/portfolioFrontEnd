@@ -1,31 +1,32 @@
-<!-- header -->
-<header class="top-count-outer" id="hero-section" *ngIf="persona">
-  <div class="hero-wrapper">
-    <div class="card hovercard bg-light">
-      <div class="cardheader"></div>
-      <div class="container">
-        <div class="row">
-          <div class="avatar">
-            <img [src]="persona.urlImage" [alt]="persona.fullName">
-          </div>
-        </div>
-        <!-- Datos personales: mismo componente de edición que el resto, sin tacho -->
-        <app-item-editable class="d-block info-editable" [item]="persona" [campos]="campos"
-            [puedeEditar]="usuarioAutenticado$ | async" [puedeBorrar]="false"
-            (guardar)="guardar($event)">
-          <div class="row">
-            <div class="col-lg-4">
-              <h1>{{ persona.fullName }}</h1>
-              <h3><b>{{ persona.position }}</b></h3>
-              <p>{{ persona.location }}</p>
-            </div>
-            <div class="col-lg-8">
-              <h3>Acerca de mí</h3>
-              <p>{{ persona.about }}</p>
-            </div>
-          </div>
-        </app-item-editable>
-      </div>
-    </div>
+<!-- Portada: imagen de fondo oscurecida con el nombre y el puesto -->
+<section id="inicio" class="hero">
+  <div class="hero-texto" *ngIf="persona">
+    <h1>{{ persona.fullName }}</h1>
+    <p>{{ persona.position }}</p>
   </div>
-</header>
+</section>
+
+<!-- Sobre mí: datos personales, con el mismo componente de edición que el resto -->
+<section id="sobre-mi" class="section-info">
+  <div class="container">
+    <div class="section-title"><h2>Sobre mí</h2></div>
+
+    <app-item-editable *ngIf="persona" class="d-block" [item]="persona" [campos]="campos"
+        [puedeEditar]="usuarioAutenticado$ | async" [puedeBorrar]="false"
+        (guardar)="guardar($event)">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <img class="img-fluid about-img" [src]="persona.urlImage" [alt]="persona.fullName">
+        </div>
+        <div class="col-lg-8">
+          <h3 class="puesto">{{ persona.position }}</h3>
+          <p class="acerca">{{ persona.about }}</p>
+          <ul class="datos">
+            <li><i class="bi bi-chevron-right"></i><strong>Nombre:</strong> {{ persona.fullName }}</li>
+            <li><i class="bi bi-chevron-right"></i><strong>Residencia:</strong> {{ persona.location }}</li>
+          </ul>
+        </div>
+      </div>
+    </app-item-editable>
+  </div>
+</section>

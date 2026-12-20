@@ -21,9 +21,9 @@ export class ExperienceComponent implements OnInit {
   public campos: Campo[] = [
     { clave: 'position', etiqueta: 'Puesto', requerido: true, ancho: 'col-md-6' },
     { clave: 'mode', etiqueta: 'Modalidad', ancho: 'col-md-6', placeholder: 'Remoto, presencial, híbrido…' },
-    { clave: 'start', etiqueta: 'Desde', tipo: 'number', requerido: true, ancho: 'col-md-2', placeholder: '2020' },
-    { clave: 'end', etiqueta: 'Hasta', tipo: 'number', ancho: 'col-md-2', placeholder: 'vacío = actual' },
-    { clave: 'urlImage', etiqueta: 'URL del logo (opcional)', ancho: 'col-md-8', placeholder: 'https://...' },
+    { clave: 'start', etiqueta: 'Desde', tipo: 'number', requerido: true, ancho: 'col-6', placeholder: '2020' },
+    { clave: 'end', etiqueta: 'Hasta', tipo: 'number', ancho: 'col-6', placeholder: 'vacío = actual' },
+    { clave: 'urlImage', etiqueta: 'URL del logo (opcional)', ancho: 'col-12', placeholder: 'https://...' },
   ];
 
   constructor(private exS: ExperienceService, private auth: AuthService) {}

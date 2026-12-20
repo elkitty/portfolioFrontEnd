@@ -1,29 +1,29 @@
-<!-- nav -->
-<app-nav></app-nav>
+<!-- Barra lateral fija con foto, nombre y menú -->
+<app-nav [persona]="persona"></app-nav>
 
-<!-- header -->
-<app-header></app-header>
+<!-- Contenido: se corre a la derecha para que la barra no lo tape -->
+<main class="contenido">
+  <!-- Portada + Sobre mí (datos personales editables) -->
+  <app-header [persona]="persona"></app-header>
 
-<!-- experiencia -->
-<app-experience></app-experience>
-
-<!-- education -->
-<app-education></app-education>
-
-<!-- skills -->
-<app-skills></app-skills>
-
-<!-- proyectos -->
-<app-projects></app-projects>
-
-
-
-
-<!-- footer -->
-<footer class="p-5 bg-dark text-white text-center position-relative">
-      <div class="container">
-          <p class="lead">Copyright &copy; 2022 Argentina Programa</p>
-              <!-- <a href="#" class="position-absolute bottom-0 end-0 p-5">
-              <i class="fa fa-pen h1"></i></a> -->
+  <!-- Trayectoria: Educación y Experiencia lado a lado, como línea de tiempo -->
+  <section id="trayectoria" class="section-info">
+    <div class="container">
+      <div class="section-title"><h2>Trayectoria</h2></div>
+      <div class="row">
+        <app-education class="col-lg-6"></app-education>
+        <app-experience class="col-lg-6"></app-experience>
       </div>
-</footer>
+    </div>
+  </section>
+
+  <app-skills></app-skills>
+
+  <app-projects></app-projects>
+
+  <footer class="pie">
+    <p class="mb-1">&copy; 2026 · Portfolio Argentina Programa #YoProgramo</p>
+    <!-- La licencia gratis de iPortfolio pide dejar este crédito -->
+    <p class="mb-0 small">Diseño basado en <a href="https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/" target="_blank" rel="noopener">iPortfolio</a> de <a href="https://bootstrapmade.com/" target="_blank" rel="noopener">BootstrapMade</a></p>
+  </footer>
+</main>

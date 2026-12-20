@@ -1,7 +1,7 @@
 <!-- login -->
-<section class="p-5" id="login">
-  <div class="container" style="max-width: 420px">
-    <h1 class="mb-4">Iniciar sesión</h1>
+<section class="login" id="login">
+  <div class="login-caja">
+    <h2 class="mb-4">Iniciar sesión</h2>
     <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
       <div class="form-group">
         <label for="loginEmail">Email</label>
@@ -17,7 +17,7 @@
       <button type="submit" class="btn btn-primary btn-block" [disabled]="sending">
         {{ sending ? 'Entrando…' : 'Entrar' }}
       </button>
-      <a routerLink="/" class="btn btn-link btn-block">Volver al portfolio</a>
+      <a routerLink="/" class="btn btn-link btn-block volver">Volver al portfolio</a>
     </form>
   </div>
 </section>

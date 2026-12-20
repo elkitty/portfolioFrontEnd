@@ -1,19 +1,19 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Persona } from 'src/app/modelos/persona';
 import { AuthService } from 'src/app/servicios/auth.service';
 import { PersonaService } from 'src/app/servicios/persona.service';
 import { Campo } from '../item-editable/item-editable.component';
 
-// Datos personales: se editan en el lugar con <app-item-editable>, igual que
-// el resto del portfolio (antes era un modal de Bootstrap manejado con jQuery).
+// Portada + "Sobre mí". La persona la pide el padre (home) una sola vez.
+// Los datos personales se editan en el lugar con <app-item-editable>.
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css'],
 })
-export class HeaderComponent implements OnInit {
-  persona: Persona | null = null;
+export class HeaderComponent {
+  @Input() persona: Persona | null = null;
   usuarioAutenticado$ = this.auth.isLoggedIn$;
 
   campos: Campo[] = [
@@ -27,14 +27,11 @@ export class HeaderComponent implements OnInit {
 
   constructor(private pServ: PersonaService, private auth: AuthService) {}
 
-  ngOnInit(): void {
-    this.pServ.obtenerDatosPersona().subscribe((data) => this.persona = data);
-  }
-
   guardar(p: Persona): void {
     const datos = new Persona(p.fullName, p.position, p.location, p.urlImage, p.about);
     this.pServ.editarDatosPersona(datos).subscribe({
-      next: () => this.persona = { ...this.persona!, ...datos },
+      // Se cambia el mismo objeto, así la barra lateral también se actualiza.
+      next: () => Object.assign(this.persona!, datos),
       error: (error: HttpErrorResponse) => alert('No se pudo guardar: ' + error.message),
     });
   }

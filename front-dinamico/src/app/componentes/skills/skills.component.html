@@ -1,10 +1,10 @@
 <!-- skills -->
-<section class="p-5 bg-light" id="skills">
+<section id="skills" class="section-info section-alt">
   <div class="container">
-    <div class="mb-4">
-      <h1 class="d-inline mr-3">Skills</h1>
+    <div class="section-title d-flex align-items-center justify-content-between">
+      <h2>Skills</h2>
       <button type="button" class="btn btn-primary btn-sm" *ngIf="(isLoggedIn$ | async) && !adding" (click)="startAdd()">
-        <i class="fa fa-plus"></i> Agregar skill
+        <i class="bi bi-plus-lg"></i> Agregar skill
       </button>
     </div>
 
@@ -14,22 +14,25 @@
         (guardar)="crear($event)" (cancelado)="adding = false">
     </app-item-editable>
 
-    <p *ngIf="skillsList.length === 0 && !adding" class="text-muted">Todavía no hay skills cargadas.</p>
+    <p *ngIf="skillsList.length === 0 && !adding" class="text-muted-claro">Todavía no hay skills cargadas.</p>
 
-    <!-- Cada skill: el componente pone los botones y el formulario; acá solo va cómo se ve -->
-    <app-item-editable *ngFor="let skill of skillsList" class="d-block mb-4"
-        [item]="skill" [campos]="campos" [puedeEditar]="isLoggedIn$ | async" [nombre]="skill.nombre"
-        (guardar)="actualizar($event)" (borrar)="eliminar($event)">
-      <div class="d-flex align-items-center mb-1">
-        <img *ngIf="skill.foto" [src]="skill.foto" [alt]="skill.nombre" class="img-skill mr-2">
-        <h3 class="mb-0">{{ skill.nombre }}</h3>
-      </div>
-      <div class="progress">
-        <div class="progress-bar" role="progressbar" [style.width]="width(skill)"
-             [attr.aria-valuenow]="skill.porcentaje" aria-valuemin="0" aria-valuemax="100">
-          {{ skill.porcentaje }}%
+    <!-- Dos columnas de barras, como en iPortfolio -->
+    <div class="row">
+      <app-item-editable *ngFor="let skill of skillsList" class="col-lg-6 mb-4"
+          [item]="skill" [campos]="campos" [puedeEditar]="isLoggedIn$ | async" [nombre]="skill.nombre"
+          (guardar)="actualizar($event)" (borrar)="eliminar($event)">
+        <div class="d-flex align-items-center justify-content-between mb-2 skill-titulo">
+          <span class="d-flex align-items-center">
+            <img *ngIf="skill.foto" [src]="skill.foto" [alt]="skill.nombre" class="img-skill mr-2">
+            {{ skill.nombre }}
+          </span>
+          <i class="val">{{ skill.porcentaje }}%</i>
         </div>
-      </div>
-    </app-item-editable>
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" [style.width]="width(skill)"
+               [attr.aria-valuenow]="skill.porcentaje" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+      </app-item-editable>
+    </div>
   </div>
 </section>

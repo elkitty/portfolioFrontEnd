@@ -1,0 +1,22 @@
+.contenido {
+  transition: margin-left .5s ease-in-out;
+  overflow-x: hidden;
+}
+
+/* En pantallas grandes la barra lateral queda fija: corremos el contenido. */
+@media (min-width: 1200px) {
+  .contenido {
+    margin-left: 280px;
+  }
+}
+
+.pie {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--light);
+  border-top: 1px solid var(--grey);
+}
+
+.pie a {
+  color: var(--blue);
+}

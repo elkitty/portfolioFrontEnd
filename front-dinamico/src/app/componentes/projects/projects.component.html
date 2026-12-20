@@ -1,10 +1,10 @@
 <!-- proyectos -->
-<section class="p-5" id="projects">
+<section id="projects" class="section-info">
   <div class="container">
-    <div class="mb-4">
-      <h1 class="d-inline mr-3">Proyectos</h1>
+    <div class="section-title d-flex align-items-center justify-content-between">
+      <h2>Proyectos</h2>
       <button *ngIf="(isLoggedIn$ | async) && !adding" type="button" class="btn btn-primary btn-sm" (click)="startAdd()">
-        <i class="fa fa-plus"></i> Agregar proyecto
+        <i class="bi bi-plus-lg"></i> Agregar proyecto
       </button>
     </div>
 
@@ -14,24 +14,26 @@
         (guardar)="crear($event)" (cancelado)="adding = false">
     </app-item-editable>
 
-    <p *ngIf="projectList.length === 0 && !adding" class="text-muted">Todavía no hay proyectos cargados.</p>
+    <p *ngIf="projectList.length === 0 && !adding" class="text-muted-claro">Todavía no hay proyectos cargados.</p>
 
-    <div class="card mb-4" *ngFor="let project of projectList">
-      <div class="card-body">
-        <app-item-editable [item]="project" [campos]="campos" [puedeEditar]="isLoggedIn$ | async" [nombre]="project.name"
-            (guardar)="actualizar($event)" (borrar)="eliminar($event)">
-          <div class="media flex-column flex-md-row">
-            <img *ngIf="project.urlImage" class="img-project align-self-center mr-4 mb-2 mb-md-0" [src]="project.urlImage" [alt]="project.name">
-            <div class="media-body">
-              <h5 class="card-title mb-1">
-                {{ project.name }}
-                <small *ngIf="project.year" class="text-muted">· {{ project.year }}</small>
-              </h5>
-              <p class="card-text mb-1">{{ project.description }}</p>
-              <a *ngIf="project.url" [href]="project.url" target="_blank" rel="noopener">Ver proyecto</a>
-            </div>
-          </div>
-        </app-item-editable>
+    <!-- Tarjetas en dos columnas; al pasar el mouse se achica y se ve el número -->
+    <div class="tarjetas">
+      <div class="tarjeta" *ngFor="let project of projectList; let i = index">
+        <div class="tarjeta-img">
+          <img *ngIf="project.urlImage" [src]="project.urlImage" [alt]="project.name">
+          <span class="h3">Proyecto #{{ i + 1 }}</span>
+        </div>
+        <div class="tarjeta-cuerpo">
+          <app-item-editable [item]="project" [campos]="campos" [puedeEditar]="isLoggedIn$ | async" [nombre]="project.name"
+              (guardar)="actualizar($event)" (borrar)="eliminar($event)">
+            <h5 class="mb-2">
+              {{ project.name }}
+              <small *ngIf="project.year" class="text-muted-claro">· {{ project.year }}</small>
+            </h5>
+            <p class="mb-3">{{ project.description }}</p>
+            <a *ngIf="project.url" [href]="project.url" target="_blank" rel="noopener" class="btn btn-outline-info btn-sm">Ver proyecto</a>
+          </app-item-editable>
+        </div>
       </div>
     </div>
   </div>

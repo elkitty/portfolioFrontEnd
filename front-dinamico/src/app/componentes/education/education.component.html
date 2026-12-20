@@ -1,31 +1,27 @@
-<section class="p-5">
-  <!-- education -->
-  <div class="container">
-    <div class="mb-4">
-      <h1 class="d-inline mr-3">Educación</h1>
-      <button *ngIf="(isLoggedIn$ | async) && !adding" type="button" class="btn btn-primary btn-sm" (click)="startAdd()">
-        <i class="fa fa-plus"></i> Agregar educación
-      </button>
-    </div>
+<!-- Educación: línea de tiempo (estilo "Resume" de iPortfolio) -->
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="resume-title mb-0">Educación</h3>
+  <button *ngIf="(isLoggedIn$ | async) && !adding" type="button" class="btn btn-primary btn-sm" (click)="startAdd()">
+    <i class="bi bi-plus-lg"></i> Agregar
+  </button>
+</div>
 
-    <!-- Crear = editar un ítem vacío -->
-    <app-item-editable *ngIf="adding" class="d-block mb-4"
-        [item]="nueva" [campos]="campos" [empezarEditando]="true"
-        (guardar)="crear($event)" (cancelado)="adding = false">
-    </app-item-editable>
+<!-- Crear = editar un ítem vacío -->
+<app-item-editable *ngIf="adding" class="d-block mb-4"
+    [item]="nueva" [campos]="campos" [empezarEditando]="true"
+    (guardar)="crear($event)" (cancelado)="adding = false">
+</app-item-editable>
 
-    <app-item-editable *ngFor="let education of educationList" class="d-block mb-4"
-        [item]="education" [campos]="campos" [puedeEditar]="isLoggedIn$ | async"
-        [nombre]="education.title + ' de ' + education.school"
-        (guardar)="actualizar($event)" (borrar)="eliminar($event)">
-      <div class="media flex-column flex-md-row">
-        <img *ngIf="education.urlImage" class="img-logo align-self-center mr-4 mb-2 mb-md-0" [src]="education.urlImage" [alt]="education.school">
-        <div class="media-body">
-          <h5 class="mt-0 mb-1">{{ education.school }}</h5>
-          <p class="mb-1">{{ education.title }}</p>
-          <h6><time>{{ education.start }}</time> - <time>{{ education.end || 'actualidad' }}</time></h6>
-        </div>
-      </div>
-    </app-item-editable>
+<p *ngIf="educationList.length === 0 && !adding" class="text-muted-claro">Todavía no hay educación cargada.</p>
+
+<app-item-editable *ngFor="let education of educationList" class="d-block info-item"
+    [item]="education" [campos]="campos" [puedeEditar]="isLoggedIn$ | async"
+    [nombre]="education.title + ' de ' + education.school"
+    (guardar)="actualizar($event)" (borrar)="eliminar($event)">
+  <h4>{{ education.title }}</h4>
+  <h5><time>{{ education.start }}</time> - <time>{{ education.end || 'actualidad' }}</time></h5>
+  <div class="d-flex align-items-center">
+    <img *ngIf="education.urlImage" class="img-logo-chico mr-3" [src]="education.urlImage" [alt]="education.school">
+    <p class="mb-0"><em>{{ education.school }}</em></p>
   </div>
-</section>
+</app-item-editable>
